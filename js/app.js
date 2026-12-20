@@ -346,7 +346,7 @@
   });
 
   /* ---------- Sổ lưu bút ---------- */
-  var wishes = $('#wishes'), gbEmpty = $('#gbEmpty'), wishCount = 0, wm = $('#wishModal');
+  var wishes = $('#wishes'), gbEmpty = $('#gbEmpty'), wishCount = 0, wm = $('#wishModal'), sentWishes = [];
   function setCount() {
     var b = $('#wishBadge'); b.hidden = !wishCount; b.textContent = wishCount > 99 ? '99+' : wishCount;
     $('#wishCount').textContent = wishCount ? wishCount + ' lời chúc' : '';
@@ -370,7 +370,15 @@
   function loadWishes() {
     if (C.api.listUrl) {
       fetch(C.api.listUrl, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
-        .then(function (j) { var arr = Array.isArray(j) ? j : (j.data || j.items || []); wishes.innerHTML = ''; wishCount = 0; gbEmpty.hidden = !!arr.length; arr.forEach(function (w) { addWish(w); }); })
+        .then(function (j) {
+          var arr = Array.isArray(j) ? j : (j.data || j.items || []);
+          /* API có cache ~15 giây: giữ lại lời chúc khách vừa gửi cho tới khi server trả về chính nó */
+          var cut = Date.now() - 5 * 60000;
+          sentWishes = sentWishes.filter(function (m) { return new Date(m.time).getTime() > cut; });
+          var pending = sentWishes.filter(function (m) { return !arr.some(function (x) { return x.name === m.name && x.message === m.message; }); });
+          arr = pending.slice().reverse().concat(arr);
+          wishes.innerHTML = ''; wishCount = 0; gbEmpty.hidden = !!arr.length; arr.forEach(function (w) { addWish(w); });
+        })
         .catch(function () { gbEmpty.textContent = 'Chưa tải được lời chúc.'; });
     } else {
       try { var a = JSON.parse(localStorage.getItem(LS) || '[]'); a.forEach(function (w) { addWish(w); }); } catch (e) {}
@@ -393,6 +401,7 @@
     post({ type: 'wish', name: w.name, message: w.message, time: w.time })
       .then(function (res) {
         addWish(w, true); $('#wishMsg').value = '';
+        if (!res.mock) sentWishes.push(w);
         if (res.mock) { try { var a = JSON.parse(localStorage.getItem(LS) || '[]'); a.unshift(w); localStorage.setItem(LS, JSON.stringify(a.slice(0, 50))); } catch (e) {} }
         out.className = 'form-msg ok'; out.textContent = 'Cảm ơn lời chúc của bạn!';
       })

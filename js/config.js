@@ -11,8 +11,8 @@ window.WEDDING_CONFIG = {
    *  người xem (không chia sẻ cho người khác).
    * ----------------------------------------------------------------------- */
   api: {
-    saveUrl: '',
-    listUrl: ''
+    saveUrl: 'https://hrm-solution.tuyen4835.workers.dev/api/exception-configs/wedding/save',
+    listUrl: 'https://hrm-solution.tuyen4835.workers.dev/api/exception-configs/wedding/list'
   },
 
   event: {

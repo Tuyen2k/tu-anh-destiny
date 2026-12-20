@@ -138,3 +138,9 @@ Chưa kiểm thử: nhạc (chưa có file), API thật, Zalo/Facebook thật (c
 - Mọi thông số nhà gái nằm trong `brideEvent` ở `js/config.js`.
 - Lưu ý: thẻ meta (ảnh/mô tả khi chia sẻ) là tĩnh nên dùng chung cho cả hai link, mô tả đang là giờ và địa chỉ nhà trai.
 - Nhạc: `assets/music.mp3` (3,7 MB, 3:55). Nút tròn góc dưới phải bật/tắt nhạc và báo "Đã bật/tắt nhạc".
+
+## 13. API đã kết nối
+
+- Backend: Cloudflare Worker `https://hrm-solution.tuyen4835.workers.dev/api/exception-configs/wedding/{save,list}`. Tài liệu triển khai nằm ở repo `Tuyen2k/HRM-Solution`, nhánh `production-backend`, file `docs/wedding-api.md`. Hợp đồng gốc: `docs/API-SPEC.md`.
+- CORS của API chỉ cho phép `https://tuyen2k.github.io` và `http://127.0.0.1:5500`. Đổi tên miền hoặc chạy thử bằng cổng khác thì phải thêm vào `Cors:WeddingOrigins` của backend.
+- API trả danh sách có cache 15 giây, nên trang giữ lại lời chúc khách vừa gửi cho tới khi server trả về chính nó.
