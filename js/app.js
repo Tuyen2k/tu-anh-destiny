@@ -4,6 +4,37 @@
   var C = window.WEDDING_CONFIG;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- link nhà gái: ?nha=gai (hoặc ?side=bride) ---------- */
+  var qs = new URLSearchParams(location.search);
+  var BRIDE = ['gai', 'nhagai', 'bride', 'girl'].indexOf((qs.get('nha') || qs.get('side') || '').toLowerCase()) > -1;
+  if (BRIDE) {
+    C.event = Object.assign({}, C.event, C.brideEvent);
+    C.gifts = C.gifts.slice().reverse();           /* tab cô dâu lên trước */
+    document.documentElement.setAttribute('data-side', 'bride');
+    document.title = 'Thiệp cưới Nguyễn Ánh & Anh Tú';
+  }
+  function swapText(sel) {
+    var n = $$(sel); if (n.length < 2) return;
+    var t = n[0].textContent; n[0].textContent = n[1].textContent; n[1].textContent = t;
+  }
+  function applySide() {
+    var ev = C.event;
+    /* giờ + địa điểm (cả hai nhà đều lấy từ config) */
+    $$('.ev-time').forEach(function (e) { e.textContent = e.getAttribute('data-prefix') + ev.start.slice(11, 16); });
+    $$('.venue').forEach(function (e) { e.textContent = ev.venue; });
+    $('.map-addr').textContent = ev.location;
+    $('#directions').href = ev.mapUrl;
+    if (!BRIDE) return;
+    /* cô dâu + nhà gái lên trước */
+    swapText('.cover-names span'); swapText('.hero-names span');
+    var par = $('.parents'), a = par.children[0], b = par.children[2], t = a.innerHTML;
+    a.innerHTML = b.innerHTML; b.innerHTML = t;
+    var names = $$('.family .big-name'), roles = $$('.family .role');
+    names[0].textContent = ev.brideFullName; names[1].textContent = 'Nguyễn Lê Anh Tú';
+    roles[0].textContent = 'ÚT NỮ'; roles[1].textContent = 'TRƯỞNG NAM';
+  }
+  applySide();
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- toast ---------- */
@@ -87,16 +118,24 @@
   /* ---------- nhạc nền ---------- */
   var bgm = $('#bgm'), musicBtn = $('#musicBtn'), musicOn = false;
   function setMusicUi(on) { musicBtn.classList.toggle('playing', on); musicBtn.classList.toggle('off', !on); }
+  function showMusicBtn() { musicBtn.hidden = false; requestAnimationFrame(function () { musicBtn.classList.add('show'); }); }
+  var musicReady = false;
+  function prepareMusic() {                      /* nạp sẵn lúc rảnh để lúc mở thiệp không phải tải/giải mã nhạc */
+    if (!C.music || musicReady) return; musicReady = true;
+    bgm.preload = 'auto'; bgm.volume = .7;
+    bgm.addEventListener('error', function () { musicBtn.hidden = true; musicOn = false; }, { once: true });
+    bgm.src = C.music;
+  }
   function startMusic() {
     if (!C.music) return;
-    bgm.src = C.music; bgm.volume = .7;
-    bgm.addEventListener('error', function () { musicBtn.hidden = true; }, { once: true });
+    prepareMusic(); showMusicBtn(); setMusicUi(false);
     var p = bgm.play();
-    if (p && p.then) p.then(function () { musicOn = true; musicBtn.hidden = false; requestAnimationFrame(function () { musicBtn.classList.add('show'); }); setMusicUi(true); }).catch(function () { musicBtn.hidden = true; });
+    if (p && p.then) p.then(function () { musicOn = true; setMusicUi(true); }).catch(function () { musicOn = false; setMusicUi(false); });
   }
   musicBtn.addEventListener('click', function () {
-    if (musicOn) { bgm.pause(); musicOn = false; } else { bgm.play(); musicOn = true; }
-    setMusicUi(musicOn);
+    if (musicOn) { bgm.pause(); musicOn = false; toast('Đã tắt nhạc'); }
+    else { bgm.play().then(function () { musicOn = true; setMusicUi(true); toast('Đã bật nhạc'); }).catch(function () {}); return; }
+    setMusicUi(false);
   });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && musicOn) bgm.pause(); else if (!document.hidden && musicOn) bgm.play().catch(function () {});
@@ -104,21 +143,50 @@
 
   /* ---------- mở thiệp ---------- */
   var cover = $('#cover');
+  /* ảnh đầu thiệp: tải + giải mã sẵn trong lúc khách đang xem màn hình mở thiệp */
+  var heroReady = Promise.all($$('.env img, .env-photo img').map(function (im) {
+    return (im.decode ? im.decode() : Promise.resolve()).catch(function () {});
+  }).concat(['images/theme/castle.webp', 'images/theme/flower-deco.webp'].map(function (u) {
+    var i = new Image(); i.src = u; return (i.decode ? i.decode() : Promise.resolve()).catch(function () {});
+  })));
+  heroReady.then(function () { setTimeout(prepareMusic, 600); });
+  var opening = false;
   function openCard() {
-    if (cover.classList.contains('gone')) return;
-    cover.classList.add('gone'); document.body.classList.remove('locked'); window.scrollTo(0, 0);
-    startMusic();
-    setTimeout(function () { cover.style.display = 'none'; revealInit(); }, 900);
-    revealInit(true);
+    if (opening || cover.classList.contains('gone')) return;
+    opening = true; startMusic();                /* play() phải nằm ngay trong cú bấm */
+    $('#btnOpen').classList.add('busy');
+    var wait = new Promise(function (r) { setTimeout(r, 1500); });   /* mạng chậm: tối đa đợi 1,5 giây */
+    Promise.race([heroReady, wait]).then(function () {
+      requestAnimationFrame(function () {
+        cover.classList.add('gone'); document.body.classList.remove('locked');
+        if (window.scrollY) window.scrollTo(0, 0);
+        revealInit(true);
+        setTimeout(function () { cover.style.display = 'none'; revealInit(); }, 1000);
+      });
+    });
   }
   $('#btnOpen').addEventListener('click', openCard);
+
+  /* ---------- bản đồ: chỉ nạp khi gần tới, nạp lại khi đổi kích thước màn hình ---------- */
+  var mapFrame = $('#mapFrame'), mapLoadedW = 0, mapT;
+  function loadMap() {
+    mapFrame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(C.event.mapQuery) + '&hl=vi&z=16&output=embed';
+    mapLoadedW = mapFrame.clientWidth;
+  }
+  function onMapNear() { if (!mapLoadedW) loadMap(); }
+  window.addEventListener('resize', function () {
+    clearTimeout(mapT);
+    mapT = setTimeout(function () {          /* Google Maps không tự vẽ lại khi khung đổi cỡ → nạp lại */
+      if (mapLoadedW && Math.abs(mapFrame.clientWidth - mapLoadedW) > 24) loadMap();
+    }, 400);
+  });
 
   /* ---------- ảnh nền CSS chỉ tải khi cuộn gần tới ---------- */
   (function () {
     var els = $$('.map, .thanks, .gb-paper');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('near'); }); return; }
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('near'); }); onMapNear(); return; }
     var o = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('near'); o.unobserve(en.target); } });
+      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('near'); if (en.target.classList.contains('map')) onMapNear(); o.unobserve(en.target); } });
     }, { rootMargin: '700px 0px' });
     els.forEach(function (e) { o.observe(e); });
   })();

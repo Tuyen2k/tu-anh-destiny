@@ -21,8 +21,23 @@ window.WEDDING_CONFIG = {
     end:   '2027-01-17T14:00:00+07:00',
     location: '122, ngã ba Hồng Ninh, Ba Vì, Hà Nội',
     mapUrl: 'https://www.google.com/maps/dir/?api=1&destination=21.049012,105.323922',
+    venue: 'TƯ GIA NHÀ TRAI',
     plusCode: '28XF+JH3 Ba Vì, Hà Nội',
-    lat: 21.049012, lng: 105.323922
+    mapQuery: '21.049012,105.323922'
+  },
+
+  /* ---- Link dành cho NHÀ GÁI:  .../?nha=gai  ----
+   *  Ghi đè các mục của "event" ở trên, đồng thời đảo thứ tự: cô dâu và nhà gái lên trước.
+   *  (Thời gian kết thúc 10:00 là giả định để tạo lịch, bạn sửa nếu khác.) */
+  brideEvent: {
+    title: 'Lễ cưới Nguyễn Ánh & Anh Tú',
+    start: '2027-01-17T07:00:00+07:00',
+    end:   '2027-01-17T10:00:00+07:00',
+    location: 'Ngã ba Quý Dương, Mao Điền, Hải Phòng',
+    mapUrl: 'https://maps.app.goo.gl/finZJiRiuYZt7LyX7?g_st=ic',
+    mapQuery: 'W6PJ+CC9 Ngã Ba Quý Dương, Mao Điền, Hải Phòng',
+    venue: 'TƯ GIA NHÀ GÁI',
+    brideFullName: 'Nguyễn Thị Ánh'
   },
 
   /* Nhạc nền: đặt file mp3 vào assets/music.mp3 (để trống '' nếu không dùng) */

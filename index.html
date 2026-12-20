@@ -87,9 +87,9 @@
     <div class="env-wrap reveal">
       <span class="deco deco-env" data-flower="b"></span>
       <div class="env">
-        <img class="env-back" src="images/theme/env-back.webp" alt="" width="1013" height="790" loading="lazy" decoding="async">
-        <div class="env-photo"><img src="images/06.webp" alt="Anh Tú và Nguyễn Ánh" width="800" height="1200" loading="lazy" decoding="async"></div>
-        <img class="env-front" src="images/theme/env-front.webp" alt="" width="1013" height="668" loading="lazy" decoding="async">
+        <img class="env-back" src="images/theme/env-back.webp" alt="" width="1013" height="790" fetchpriority="high" decoding="async">
+        <div class="env-photo"><img src="images/06.webp" alt="Anh Tú và Nguyễn Ánh" width="800" height="1200" fetchpriority="high" decoding="async"></div>
+        <img class="env-front" src="images/theme/env-front.webp" alt="" width="1013" height="668" fetchpriority="high" decoding="async">
       </div>
     </div>
     <div class="hero-names reveal"><span>Anh Tú</span><i>&amp;</i><span>Nguyễn Ánh</span></div>
@@ -120,8 +120,8 @@
     <p class="amp">&amp;</p>
     <p class="big-name">Nguyễn Ánh</p>
     <p class="role">ÚT NỮ</p>
-    <p class="ceremony">LỄ THÀNH HÔN ĐƯỢC CỬ HÀNH TẠI<br>TƯ GIA NHÀ TRAI</p>
-    <p class="when-line"><span>VÀO LÚC 11:00</span><span>CHỦ NHẬT</span></p>
+    <p class="ceremony">LỄ THÀNH HÔN ĐƯỢC CỬ HÀNH TẠI<br><span class="venue">TƯ GIA NHÀ TRAI</span></p>
+    <p class="when-line"><span class="ev-time" data-prefix="VÀO LÚC ">VÀO LÚC 11:00</span><span>CHỦ NHẬT</span></p>
     <div class="date-big"><b>17</b><span class="dv"></span><div><em>THÁNG 01</em><strong>2027</strong></div></div>
     <p class="lunar">(TỨC NGÀY 10 THÁNG 12 NĂM BÍNH NGỌ)</p>
   </section>
@@ -138,7 +138,7 @@
     <span class="deco deco-panel-l" data-flower="b"></span>
     <h2>THÔNG TIN TIỆC CƯỚI</h2>
     <p class="party-lead">TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC:</p>
-    <p class="when-line"><span>11:00</span><span>CHỦ NHẬT</span></p>
+    <p class="when-line"><span class="ev-time" data-prefix="">11:00</span><span>CHỦ NHẬT</span></p>
     <div class="date-big"><b>17</b><span class="dv"></span><div><em>THÁNG 01</em><strong>2027</strong></div></div>
     <p class="lunar">(TỨC NGÀY 10 THÁNG 12 NĂM BÍNH NGỌ)</p>
 
@@ -172,8 +172,7 @@
     <h2 class="sec-title sm">TIỆC CƯỚI SẼ TỔ CHỨC TẠI</h2>
     <p class="map-addr">122, ngã ba Hồng Ninh, Ba Vì, Hà Nội</p>
     <div class="map-frame">
-      <iframe title="Bản đồ địa điểm tiệc cưới" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=21.049012,105.323922&amp;hl=vi&amp;z=16&amp;output=embed"></iframe>
+      <iframe id="mapFrame" title="Bản đồ địa điểm tiệc cưới" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
     <a class="directions" id="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=21.049012,105.323922" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Chỉ đường</a>

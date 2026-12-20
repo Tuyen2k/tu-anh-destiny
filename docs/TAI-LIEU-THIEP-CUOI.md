@@ -130,3 +130,11 @@ Chưa kiểm thử: nhạc (chưa có file), API thật, Zalo/Facebook thật (c
 - Album: chỉ bắt đầu tải khi cuộn gần tới, mỗi lần chỉ tải 7 ảnh quanh ảnh đang hiển thị. Ảnh phóng to chỉ tải khi bấm vào.
 - Nền giấy sổ lưu bút, tòa nhà ở bản đồ và lời cảm ơn là ảnh nền CSS nên được tải bằng IntersectionObserver (thêm lớp `near` khi còn cách khoảng 700px).
 - Ảnh phong bì quà, bản đồ và nhạc nền đều chỉ tải khi cần.
+
+## 12. Link nhà gái và nhạc nền
+
+- Link nhà trai (mặc định): `.../tu-anh-destiny/`. Link nhà gái: `.../tu-anh-destiny/?nha=gai` (cũng nhận `?side=bride`). Có thể kèm tên khách: `?nha=gai&to=Chị Lan`.
+- Nhà gái: cô dâu và nhà gái lên trước (bìa, tên đầu thiệp, hai họ, tên đầy đủ "Nguyễn Thị Ánh"), "TƯ GIA NHÀ GÁI", 07:00 cùng ngày (đếm ngược, lịch, thêm vào lịch), địa chỉ và bản đồ nhà gái, tab quà mừng cô dâu lên trước.
+- Mọi thông số nhà gái nằm trong `brideEvent` ở `js/config.js`.
+- Lưu ý: thẻ meta (ảnh/mô tả khi chia sẻ) là tĩnh nên dùng chung cho cả hai link, mô tả đang là giờ và địa chỉ nhà trai.
+- Nhạc: `assets/music.mp3` (3,7 MB, 3:55). Nút tròn góc dưới phải bật/tắt nhạc và báo "Đã bật/tắt nhạc".
