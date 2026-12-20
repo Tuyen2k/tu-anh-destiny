@@ -416,8 +416,9 @@
     $$('.tab', tabs).forEach(function (t, k) { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
     body.innerHTML = '';
     var img = new Image(); img.className = 'qr'; img.alt = 'Mã QR chuyển khoản ' + g.who;
-    img.src = 'https://img.vietqr.io/image/' + g.bankCode + '-' + g.account + '-compact2.png?accountName=' + encodeURIComponent(g.name);
-    img.onerror = function () { img.remove(); };
+    var vietqr = 'https://img.vietqr.io/image/' + g.bankCode + '-' + g.account + '-compact2.png?accountName=' + encodeURIComponent(g.name);
+    img.src = g.qr || vietqr;
+    img.onerror = function () { if (g.qr && img.src.indexOf('vietqr.io') < 0) { img.src = vietqr; } else { img.remove(); } };   /* ảnh QR thiếu -> dùng VietQR */
     var b = document.createElement('p'); b.className = 'bank'; b.textContent = g.bankName;
     var n = document.createElement('p'); n.className = 'accno'; n.textContent = g.account;
     var h = document.createElement('p'); h.className = 'accname'; h.textContent = g.name;

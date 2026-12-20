@@ -43,10 +43,10 @@ window.WEDDING_CONFIG = {
   /* Nhạc nền: đặt file mp3 vào assets/music.mp3 (để trống '' nếu không dùng) */
   music: 'assets/music.mp3',
 
-  /* Hộp quà mừng (QR tạo bởi VietQR từ mã ngân hàng + số tài khoản) */
+  /* Hộp quà mừng: ảnh QR tự cung cấp (qr). Nếu thiếu file qr thì tự tạo QR VietQR từ mã ngân hàng + số tài khoản */
   gifts: [
-    { who: 'Chú rể', bankCode: 'MB',  bankName: 'MBBank', account: '3108200282222', name: 'NGUYỄN LÊ ANH TÚ' },
-    { who: 'Cô dâu', bankCode: 'TPB', bankName: 'TPBank', account: '0988763302',    name: 'NGUYỄN THỊ ÁNH' }
+    { who: 'Chú rể', qr: 'images/qr/groom.webp', bankCode: 'MB',  bankName: 'MBBank', account: '3108200282222', name: 'NGUYỄN LÊ ANH TÚ' },
+    { who: 'Cô dâu', qr: 'images/qr/bride.webp', bankCode: 'TPB', bankName: 'TPBank', account: '0988763302',    name: 'NGUYỄN THỊ ÁNH' }
   ],
 
   /* Thứ tự ảnh trong album (tên file trong images/, không gồm đuôi) */

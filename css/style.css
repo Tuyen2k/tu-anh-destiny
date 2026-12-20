@@ -200,7 +200,7 @@ body.locked .env-photo{animation-play-state:paused}
 /* guestbook */
 .guestbook{margin:-8px -12.5% 0;container-type:inline-size;text-align:center}
 .gb-paper.near{background:url(../images/theme/paper.webp) 0 0/100% 100% no-repeat}
-.gb-paper{padding:19cqw 19cqw 16cqw 20cqw;min-height:calc(100cqw/1.098);filter:drop-shadow(0 12px 18px rgba(60,20,25,.16))}
+.gb-paper{position:relative;padding:19cqw 19cqw 16cqw 20cqw;min-height:calc(100cqw/1.098);filter:drop-shadow(0 12px 18px rgba(60,20,25,.16))}
 .gb-paper .sec-title{margin-top:4px}
 #wishForm{margin-top:16px;display:grid;gap:12px}
 #wishForm input,#wishForm textarea{width:100%;padding:16px 18px;border:1px solid var(--wine);border-radius:14px;background:rgba(255,255,255,.35);
@@ -250,7 +250,7 @@ body.locked .env-photo{animation-play-state:paused}
 .tab{padding:9px 22px;border-radius:999px;font:700 14px var(--f-body);background:#e9ddd0;color:#6b3a40;transition:.2s}
 .tab.on{background:var(--wine);color:#fff}
 .gift-body{background:#fff;border-radius:16px;padding:18px;text-align:center;box-shadow:0 8px 22px rgba(60,20,25,.14);overflow:auto}
-.gift-body img.qr{width:210px;max-width:100%;margin:0 auto 10px;border-radius:8px}
+.gift-body img.qr{width:260px;max-width:100%;height:auto;margin:0 auto 12px;border-radius:10px;box-shadow:0 0 0 1px rgba(60,20,25,.1)}
 .gift-body .bank{font:700 15px var(--f-body);color:var(--wine)}
 .gift-body .accno{margin:8px 0 2px;font:700 23px/1.2 var(--f-body);letter-spacing:.06em;color:#2c1b1f}
 .gift-body .accname{font-size:14px;color:#6b4a4f;letter-spacing:.04em}
@@ -325,3 +325,15 @@ body.locked .env-photo{animation-play-state:paused}
 }
 @media (min-width:1280px){ :root{--max:1040px} .panel,.map,.gift{max-width:760px} }
 
+
+/* hoa ở Thông tin lễ cưới / tiệc cưới / Sổ lưu bút: mọc lên khi cuộn tới, rồi đung đưa nhẹ như phong bì ở đầu thiệp */
+.deco-gb{left:4.96%;bottom:6.75%;width:25.84%;z-index:2}
+.deco-gb img{width:100%;height:auto}
+.deco-panel-r,.deco-panel-l,.deco-gb{transform-origin:50% 100%;opacity:0}
+.reveal.in .deco-panel-r,.reveal.in .deco-panel-l,.reveal.in .deco-gb{
+  animation:flowerIn 1.4s cubic-bezier(.2,.8,.2,1) .45s both,flowerSway 6.5s ease-in-out var(--sd,1.8s) infinite}
+.deco-panel-r{--sway:2.6deg;--sd:1.8s}
+.deco-panel-l{--sway:-2.6deg;--sd:2.6s}
+.deco-gb{--sway:2.2deg;--sd:2.2s}
+@keyframes flowerIn{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
+@keyframes flowerSway{0%,100%{rotate:0deg;translate:0 0}50%{rotate:var(--sway,2.5deg);translate:0 -6px}}
